@@ -1,7 +1,115 @@
+:root {
+	--bg: #fffaf0;
+	--surface: #f1e7d0;
+	--surface-hover: #e6d3aa;
+	--text: #172033;
+	--accent: #8b5e34;
+	--accent-soft: #f5ead8;
+}
+
 body {
-  font-family: Arial, sans-serif;
-  max-width: 800px;
-  margin: 40px auto;
-  padding: 0 20px;
-  line-height: 1.6;
+	background-color: var(--bg);
+	color: var(--text);
+}
+
+.navbar {
+	background-color: var(--surface);
+}
+
+.icontext {
+	background-color: var(--surface);
+	color: var(--text);
+}
+
+.icontext:hover {
+	background-color: var(--accent-soft);
+	color: var(--accent);
+}
+
+.content {
+	background-color: var(--bg);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Oxygen, Arial;
+  font-weight: 300;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.navbar {
+  display: grid;
+  padding-top: 0;
+  grid-template-rows: 60px 60px 60px 60px;
+  align-items: stretch;
+  overflow: visible;
+  position: fixed;
+  height: 100vh;
+  width: 60px;
+}
+
+.icontext {
+  font-family: "MonteCarlo";
+  font-size: 30px;
+  text-align: left;
+  padding-left: 13px;
+  flex: 1;
+  border-radius: 0;
+  border-width: 0;
+  width: 60px;
+  overflow: hidden;
+  white-space: nowrap;
+  position: relative;
+
+  opacity: 1;
+  color: black;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: width 0.3s;
+}
+
+.icontext:hover {
+  cursor: pointer;
+  width: 180px;
+}
+
+.normal-text,
+.hover-text {
+  transition: opacity 0.3s;
+}
+
+.hover-text {
+  opacity: 0;
+  position: absolute;
+  left: 13px;
+}
+
+.icontext:hover .normal-text {
+  opacity: 0;
+}
+
+.icontext:hover .hover-text {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.hover-text {
+  pointer-events: none;
+}
+
+.hover-text:hover {
+  opacity: 1;
+}
+
+.content {
+  margin-left: 60px;
+	padding: 28px 42px 100px 42px;
+	max-width: 850px;
+	line-height: 1.55;
 }
