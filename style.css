@@ -5,6 +5,7 @@
 	--text: #172033;
 	--accent: #7a4f2a;
 	--accent-soft: #ead3ad;
+  --accent-medium: #dac4a0;
 }
 
 body {
@@ -25,10 +26,9 @@ html {
 body {
   font-family: Oxygen, Arial;
   font-weight: 300;
+  font-size: 18px;
   margin: 0;
   padding: 0;
-  display: grid;
-  grid-template-columns: 1fr;
 }
 
 .navbar {
@@ -38,7 +38,7 @@ body {
 	grid-template-rows: 60px 60px 60px 60px 60px 60px 1fr;
 	align-items: stretch;
 
-	position: fixed;
+	position: relative;
 	width: 60px;
 	height: 60px;
 
@@ -57,7 +57,7 @@ body {
 }
 
 .navbar:hover {
-	height: calc(100vh - 10px);
+	height: calc(100vh - 70px);
 }
 
 
@@ -86,13 +86,11 @@ body {
 	pointer-events: auto;
 }
 
-
-
 .icontext {
-  font-family: "MonteCarlo";
+  font-family: "Geo";
   font-size: 30px;
   text-align: left;
-  padding-left: 13px;
+  padding-left: 23px;
   flex: 1;
   border-radius: 0;
   border-width: 0;
@@ -128,7 +126,7 @@ body {
 .hover-text {
   opacity: 0;
   position: absolute;
-  left: 13px;
+  left: 23px;
 }
 
 .icontext:hover .normal-text {
@@ -140,6 +138,11 @@ body {
   pointer-events: auto;
 }
 
+.icontext:active {
+  background-color: var(--accent-medium);
+  color: var(--accent);
+}
+
 .hover-text {
   pointer-events: none;
 }
@@ -148,9 +151,13 @@ body {
   opacity: 1;
 }
 
+.header {
+  height: 60px;
+}
+
 .content {
   margin-left: 180px;
-	padding: 28px 42px 100px 42px;
+	padding: 0px 42px 100px 100px;
 	line-height: 1.55;
 }
 
@@ -204,4 +211,21 @@ body {
 	opacity: 0;
 	visibility: hidden;
 	pointer-events: none;
+}
+
+.website-logo {
+  height: 60px;
+  image-rendering: pixelated;
+  margin-left: 10px;
+}
+
+.navbar-holder {
+  display: grid;
+  grid-template-columns: 60px 1fr;
+  min-height: calc(100vh-60px);
+}
+
+.body-text {
+  margin-top: 30px;
+  padding-right: 250px;
 }
